@@ -9,9 +9,6 @@
         "steam"
         { name = "Sikarugir-App/sikarugir/sikarugir"; trusted = true; }
       ];
-      masApps = {
-        "Wuthering Waves" = 6475033368;
-      };
     };
   };
 }

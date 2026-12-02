@@ -144,6 +144,26 @@
         "type": "github"
       }
     },
+    "jj-vet": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796202723,
+        "narHash": "sha256-ZOd7r54x/oz9Xj9JsDX2du1hCsS7cBdwaRANHsiqkBs=",
+        "owner": "renman-ymd",
+        "repo": "jj-vet",
+        "rev": "e1a357fad746d070fa26d696046cd93a11bf44ec",
+        "type": "github"
+      },
+      "original": {
+        "owner": "renman-ymd",
+        "repo": "jj-vet",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -272,6 +292,7 @@
       "inputs": {
         "home-manager": "home-manager",
         "hunk": "hunk",
+        "jj-vet": "jj-vet",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",
         "nix-systems-darwin": "nix-systems-darwin",

@@ -41,6 +41,11 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    jj-vet = {
+      url = "github:renman-ymd/jj-vet";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self,
@@ -52,7 +57,8 @@
                      hunk,
                      nur,
                      nix-index-database,
-                     nix-systems-darwin }: {
+                     nix-systems-darwin,
+                     jj-vet }: {
     darwinConfigurations."Renauds-MacBook-Air" = nix-darwin.lib.darwinSystem {
       specialArgs = {
         lixpkg = nixpkgs-for-lix.legacyPackages."aarch64-darwin".lix;
@@ -71,6 +77,7 @@
           home-manager.sharedModules = [
             zen-browser.homeModules.default
             hunk.homeManagerModules.default
+            jj-vet.homeModules.default
           ];
           home-manager.users."renman-ymd" = import ./hosts/renman-macbook-air/home;
         }

@@ -111,6 +111,10 @@ in
       ];
     };
 
+    # The `jj vet` and `jj push` aliases, run with the jj below, and jj-vet as
+    # a Nushell module. `jj push` runs the push stage before publishing.
+    programs.jj-vet.enable = true;
+
     # HM auto inject merge-tools.ediff because emacs is enabled
     programs.jujutsu = {
       enable = true;
@@ -183,7 +187,6 @@ in
           pr-create = ["util" "exec" "--" "nu" "~/.config/jj/scripts/pr-create.nu"];
           fetch = [ "git" "fetch" ];
           tug = [ "bookmark" "move" "--from" "heads(::@- & bookmarks())" "--to" "@-" ];
-          push = [ "util" "exec" "--" "nu" "-c" "jj tug; jj git push"];
           difft = [ "diff" "--tool" "difft" ];
           diff-in = [ "diff" "--tool" "difft-inline" ];
           hpager = [ "--config" "ui.pager=hunk pager" ];

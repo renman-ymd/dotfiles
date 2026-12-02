@@ -197,6 +197,7 @@ in
         revsets = {
           log = "present(@) | ancestors(immutable_heads().., 3) | present(trunk())";
           "immutable_heads()" = "builtin_immutable_heads() | remote_bookmarks()";
+          git-sign-on-push = "~signed() & mine()";
         };
 
         "revset-aliases" = {
@@ -211,7 +212,6 @@ in
         };
 
         git = {
-          sign-on-push = true;
           subprocess = true;
           colocate = false;
         };

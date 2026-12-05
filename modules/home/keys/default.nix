@@ -12,6 +12,10 @@
       max-cache-ttl 7200
     '';
 
+    home.activation.restartGpgAgent = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+      run ${config.programs.gpg.package}/bin/gpgconf --kill gpg-agent
+    '';
+
     # Private keys not in repo.
     programs.ssh = {
       enable = true;

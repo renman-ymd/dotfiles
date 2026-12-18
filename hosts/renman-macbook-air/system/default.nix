@@ -7,6 +7,7 @@
   ];
 
   renman-ymd.nix.enable = true;
+  renman-ymd.nix.linuxBuilder.enable = true;
 
   nixpkgs.hostPlatform = "aarch64-darwin";
 

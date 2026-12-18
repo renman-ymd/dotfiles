@@ -1,5 +1,8 @@
-{ config, lib, lixpkg, ... }: {
-  options.renman-ymd.nix.enable = lib.mkEnableOption "Lix, the nix settings and the re-signed nix-daemon";
+{ config, lib, pkgs, lixpkg, ... }: {
+  options.renman-ymd.nix = {
+    enable = lib.mkEnableOption "Lix, the nix settings and the re-signed nix-daemon";
+    linuxBuilder.enable = lib.mkEnableOption "a NixOS VM that builds this Mac's Linux derivations";
+  };
 
   config = lib.mkIf config.renman-ymd.nix.enable {
     # Use Lix as the Nix implementation
@@ -62,6 +65,19 @@
       max-jobs = "auto";
       bash-prompt-prefix = "(nix:$name) ";
       extra-nix-path = [ "nixpkgs=flake:nixpkgs" ];
+    };
+
+    # A NixOS VM on Apple's Virtualization.framework that nix-daemon builds Linux
+    # derivations on over SSH: aarch64-linux natively, and x86_64-linux through
+    # Rosetta, which must stay installed or the VM refuses to start. It boots on
+    # the first build and stops after 10 idle minutes, with 3 GiB of RAM while it
+    # runs and up to 20 GiB of disk under /var/lib/linux-builder. Its image
+    # comes from cache.nixos.org only while nix.linux-builder.config stays
+    # unset: changing it means building the builder itself on a Linux builder.
+    nix.linux-builder = {
+      enable = config.renman-ymd.nix.linuxBuilder.enable;
+      package = pkgs.darwin.linux-builder-vz;
+      systems = [ "aarch64-linux" "x86_64-linux" ];
     };
 
     # Nix-built OpenSSL falls back to the CA bundle in root's default profile,

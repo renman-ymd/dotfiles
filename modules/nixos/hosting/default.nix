@@ -121,8 +121,10 @@ in
       };
     };
 
-    # The router's own resolver is on the home network.
-    networking.nameservers = [ "9.9.9.9" "1.1.1.1" ];
+    # The router's own resolver is on the home network. Containers take the
+    # first resolver's refusal as final, so it must serve France: Quad9 stopped
+    # on 2026-11-24.
+    networking.nameservers = [ "1.1.1.1" "1.0.0.1" ];
     networking.dhcpcd.extraConfig = "nohook resolv.conf";
 
     services.tailscale.enable = true;

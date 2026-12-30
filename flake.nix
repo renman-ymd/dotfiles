@@ -83,5 +83,8 @@
         }
       ];
     };
+
+    checks.aarch64-darwin.streaming-box =
+      nixpkgs.legacyPackages.aarch64-darwin.testers.runNixOSTest ./tests/streaming-box.nix;
   };
 }

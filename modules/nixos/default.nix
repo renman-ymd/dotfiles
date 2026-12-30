@@ -1,5 +1,6 @@
 {
   imports = [
+    ./hosting
     ./kiosk
   ];
 }

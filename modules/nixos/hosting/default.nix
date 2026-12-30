@@ -139,14 +139,16 @@ in
         after = [ "tailscaled.service" ];
         requires = [ "tailscaled.service" ];
         wantedBy = [ "multi-user.target" ];
-        startLimitIntervalSec = 0;
+        # The first attempts fail until someone logs in and approves Funnel. The
+        # unit retries instead of failing, which would fail the whole switch.
+        script = ''
+          until timeout 60 ${lib.getExe config.services.tailscale.package} funnel --bg --https=${toString project.publicPort} http://127.0.0.1:${toString project.port}; do
+            sleep 60
+          done
+        '';
         serviceConfig = {
-          Type = "oneshot";
+          Type = "exec";
           RemainAfterExit = true;
-          Restart = "on-failure";
-          RestartSec = 60;
-          TimeoutStartSec = 60;
-          ExecStart = "${lib.getExe config.services.tailscale.package} funnel --bg --https=${toString project.publicPort} http://127.0.0.1:${toString project.port}";
           ExecStop = "-${lib.getExe config.services.tailscale.package} funnel --https=${toString project.publicPort} off";
         };
       })

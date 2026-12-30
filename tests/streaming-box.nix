@@ -64,8 +64,11 @@ in
     box.wait_for_unit("user@2001.service")
     family_ip = "${nodes.family.networking.primaryIPAddress}"
 
-    with subtest("Tailscale leaves DNS alone"):
+    with subtest("before the tailnet login, no service fails and Tailscale leaves DNS alone"):
+        box.succeed("systemctl restart funnel-demo")
+        box.succeed("systemctl is-active funnel-demo")
         box.wait_until_succeeds("tailscale debug prefs | grep '\"CorpDNS\": false'")
+        assert box.succeed("systemctl --failed --no-legend").strip() == ""
 
     with subtest("the kiosk runs, and the power button turns it off and on"):
         box.wait_for_unit("cage-tty1.service")

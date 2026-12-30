@@ -108,6 +108,7 @@ in
         "*.orig"
         "*.rej"
         ".claude/*"
+        "WrkSpcs/"
       ];
     };
 

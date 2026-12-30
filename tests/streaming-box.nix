@@ -64,6 +64,9 @@ in
     box.wait_for_unit("user@2001.service")
     family_ip = "${nodes.family.networking.primaryIPAddress}"
 
+    with subtest("Tailscale leaves DNS alone"):
+        box.wait_until_succeeds("tailscale debug prefs | grep '\"CorpDNS\": false'")
+
     with subtest("the kiosk runs, and the power button turns it off and on"):
         box.wait_for_unit("cage-tty1.service")
         box.wait_until_succeeds("pgrep -u kiosk firefox")

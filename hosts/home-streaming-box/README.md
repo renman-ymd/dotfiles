@@ -19,7 +19,7 @@ This erases the whole of `/dev/sda`. Check the disk's name with `lsblk` first.
 4. Forget the box's previous host key: `ssh-keygen -R <address>`.
 
 5. Set the console password: `ssh -t root@<address> passwd renman-ymd`.
-6. Join the tailnet: `ssh -t root@<address> tailscale up`.
+6. Join the tailnet: `ssh -t root@<address> tailscale up --accept-dns=false`.
 7. Allow public addresses, by opening the link this prints: `ssh -t root@<address> tailscale funnel --bg --https=443 http://127.0.0.1:8001`.
 8. In the Tailscale admin console, disable key expiry for the box. Otherwise the public addresses stop when the key expires.
 

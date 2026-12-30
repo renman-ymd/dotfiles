@@ -127,7 +127,11 @@ in
     networking.nameservers = [ "1.1.1.1" "1.0.0.1" ];
     networking.dhcpcd.extraConfig = "nohook resolv.conf";
 
-    services.tailscale.enable = true;
+    services.tailscale = {
+      enable = true;
+      # Tailscale's resolver has an address that projects cannot reach.
+      extraSetFlags = [ "--accept-dns=false" ];
+    };
 
     systemd.services = lib.mapAttrs'
       (name: project: lib.nameValuePair "funnel-${name}" {

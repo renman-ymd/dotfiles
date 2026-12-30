@@ -52,6 +52,10 @@
       fi
     '';
 
+    # Channels put root's channel directory on NIX_PATH, and nix-env warns on every
+    # switch when it doesn't exist. <nixpkgs> resolves to the flake's nixpkgs.
+    nix.channel.enable = false;
+
     nix.settings = {
       experimental-features = [ "nix-command" "flakes" ];
       trusted-users = [ "@admin" "renman-ymd" ];

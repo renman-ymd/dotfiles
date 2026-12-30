@@ -8,17 +8,20 @@ The commands below are for Nushell on the Air, once `renman-ymd.nix` provides `j
 
 This erases the whole of `/dev/sda`. Check the disk's name with `lsblk` first.
 
-1. Make sure the box runs any Linux with SSH, a wired connection, and a login that is root or has passwordless `sudo`.
-2. From the Air, replacing the login and address:
+1. Make sure the box runs a Linux whose kernel supports kexec (`grep KEXEC= /boot/config-*` on the box prints `CONFIG_KEXEC=y`), or boot it from a NixOS installer. antiX's kernel has no kexec.
+2. Give it a wired connection, and a login that accepts the Air's key and is root or has passwordless `sudo`.
+3. From the Air, replacing the login and address. Leave out `-i`: it fails with a key that has a passphrase.
 
    ```nu
-   nix run nixpkgs#nixos-anywhere -- --flake $"(jj-flake)#home-streaming-box" -i ~/.ssh/id_ed25519 --ssh-option IdentitiesOnly=yes --target-host admin@192.168.0.20
+   nix run nixpkgs#nixos-anywhere -- --flake $"(jj-flake)#home-streaming-box" --ssh-option IdentitiesOnly=yes --target-host admin@192.168.0.20
    ```
 
-3. Set the console password: `ssh -t root@<address> passwd renman-ymd`.
-4. Join the tailnet: `ssh -t root@<address> tailscale up`.
-5. Allow public addresses, by opening the link this prints: `ssh -t root@<address> tailscale funnel --bg --https=443 http://127.0.0.1:8001`.
-6. In the Tailscale admin console, disable key expiry for the box. Otherwise the public addresses stop when the key expires.
+4. Forget the box's previous host key: `ssh-keygen -R <address>`.
+
+5. Set the console password: `ssh -t root@<address> passwd renman-ymd`.
+6. Join the tailnet: `ssh -t root@<address> tailscale up`.
+7. Allow public addresses, by opening the link this prints: `ssh -t root@<address> tailscale funnel --bg --https=443 http://127.0.0.1:8001`.
+8. In the Tailscale admin console, disable key expiry for the box. Otherwise the public addresses stop when the key expires.
 
 ## Change the configuration
 

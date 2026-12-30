@@ -6,6 +6,8 @@
     ../../shared-personal/home
   ];
 
+  renman-ymd.nix.enable = true;
+
   home.stateVersion = "25.11";
 
   home.sessionPath = [

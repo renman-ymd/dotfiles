@@ -3,6 +3,7 @@
     ./shell
     ./editor
     ./vcs
+    ./nix
     ./cli
     ./docs
     ./dev

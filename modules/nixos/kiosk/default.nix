@@ -43,10 +43,14 @@ in
       enable = true;
       alsa.enable = true;
       pulse.enable = true;
-      wireplumber.extraConfig."50-hdmi-first"."monitor.alsa.rules" = [{
-        matches = [{ "node.name" = "~alsa_output.*hdmi.*"; }];
-        actions.update-props."priority.session" = 3000;
-      }];
+      wireplumber.extraConfig = {
+        "50-hdmi-first"."monitor.alsa.rules" = [{
+          matches = [{ "node.name" = "~alsa_output.*hdmi.*"; }];
+          actions.update-props."priority.session" = 3000;
+        }];
+        # The kiosk has no volume control, so the TV or amplifier sets it.
+        "50-full-volume"."wireplumber.settings"."device.routes.default-sink-volume" = 1.0;
+      };
     };
     security.rtkit.enable = true;
 

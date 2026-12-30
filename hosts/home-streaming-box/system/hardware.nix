@@ -9,6 +9,9 @@
     kernelModules = [ "kvm-intel" ];
     # The GeForce 940M drives no output.
     blacklistedKernelModules = [ "nouveau" ];
+    # The firmware announces a TPM that its driver cannot claim. systemd would
+    # wait 90 s for it in the initrd, then 90 s again after it.
+    kernelParams = [ "systemd.tpm2_wait=0" ];
   };
 
   hardware = {

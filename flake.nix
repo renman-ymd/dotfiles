@@ -46,6 +46,11 @@
       url = "github:renman-ymd/jj-vet";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    disko = {
+      url = "github:nix-community/disko";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self,
@@ -58,7 +63,8 @@
                      nur,
                      nix-index-database,
                      nix-systems-darwin,
-                     jj-vet }: {
+                     jj-vet,
+                     disko }: {
     darwinConfigurations."Renauds-MacBook-Air" = nix-darwin.lib.darwinSystem {
       specialArgs = {
         lixpkg = nixpkgs-for-lix.legacyPackages."aarch64-darwin".lix;
@@ -81,6 +87,13 @@
           ];
           home-manager.users."renman-ymd" = import ./hosts/renman-macbook-air/home;
         }
+      ];
+    };
+
+    nixosConfigurations.home-streaming-box = nixpkgs.lib.nixosSystem {
+      modules = [
+        disko.nixosModules.disko
+        ./hosts/home-streaming-box/system
       ];
     };
 
